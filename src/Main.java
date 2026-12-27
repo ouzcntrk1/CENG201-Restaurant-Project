@@ -75,5 +75,45 @@ public class Main {
 
         System.out.println("\nRemaining stack:");
         stack.printStack();
+
+        // --- Task 4: Integrated Restaurant System ---
+        System.out.println("\n--- Task 4: Integrated Restaurant System ---");
+        RestaurantSystem system = new RestaurantSystem();
+
+        // add 10 orders (times are mixed so we can see sorting clearly)
+        system.addOrder(new Order(201, "Emre Sahin", 3, 2, 1340));
+        system.addOrder(new Order(202, "Selin Arslan", 1, 4, 1310));
+        system.addOrder(new Order(203, "Burak Yildiz", 6, 1, 1355));
+        system.addOrder(new Order(204, "Deniz Aydin", 2, 3, 1305));
+        system.addOrder(new Order(205, "Ece Koc", 8, 2, 1325));
+        system.addOrder(new Order(206, "Mert Demir", 4, 5, 1350));
+        system.addOrder(new Order(207, "Elif Kaya", 5, 2, 1315));
+        system.addOrder(new Order(208, "Kaan Celik", 9, 3, 1330));
+        system.addOrder(new Order(209, "Buse Ozturk", 7, 1, 1320));
+        system.addOrder(new Order(210, "Ozan Kurt", 10, 4, 1345));
+
+        // add 5 food requests
+        system.addFoodRequest(new FoodRequest(201, 2, 1342));
+        system.addFoodRequest(new FoodRequest(202, 4, 1312));
+        system.addFoodRequest(new FoodRequest(203, 1, 1357));
+        system.addFoodRequest(new FoodRequest(204, 3, 1307));
+        system.addFoodRequest(new FoodRequest(205, 2, 1327));
+
+        // add 2 completed order records manually
+        system.addCompletedOrder(new CompletedOrderRecord(199, "Ahmet Can", 1250));
+        system.addCompletedOrder(new CompletedOrderRecord(200, "Merve Ak", 1255));
+
+        // process 4 food requests
+        System.out.println("Processing 4 food requests...");
+        system.processFoodRequest();
+        system.processFoodRequest();
+        system.processFoodRequest();
+        system.processFoodRequest();
+
+        // print final system state
+        system.printSystemState();
+
+        // sort remaining active orders by waiting time
+        system.sortOrdersByWaitingTime();
     }
 }
