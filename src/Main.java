@@ -54,5 +54,26 @@ public class Main {
 
         System.out.println("\nRemaining queue (size " + queue.size() + "):");
         queue.printQueue();
+
+        // --- Task 3: Completed Order Stack ---
+        System.out.println("\n--- Task 3: Completed Order Stack ---");
+        CompletedOrderStack stack = new CompletedOrderStack();
+
+        // add 5 completed order records
+        stack.push(new CompletedOrderRecord(101, "Ali Yilmaz", 1200));
+        stack.push(new CompletedOrderRecord(102, "Ayse Demir", 1205));
+        stack.push(new CompletedOrderRecord(103, "Mehmet Kaya", 1210));
+        stack.push(new CompletedOrderRecord(104, "Zeynep Celik", 1215));
+        stack.push(new CompletedOrderRecord(105, "Can Ozturk", 1220));
+
+        System.out.println("Most recent record (peek): " + stack.peek());
+
+        // pop 2 records
+        System.out.println("Popping 2 records...");
+        System.out.println("Popped: " + stack.pop());
+        System.out.println("Popped: " + stack.pop());
+
+        System.out.println("\nRemaining stack:");
+        stack.printStack();
     }
 }
